@@ -2,179 +2,491 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labour Econ Midterm Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C4E80">
+<title>ECON 3520 Study Quiz</title>
 <style>
-:root{--bg:#f3f5f2;--card:#fff;--ink:#1c2a26;--mute:#66756f;--line:#d5dcd8;--acc:#1f6b5a;--ok:#2e7d4f;--okbg:#e3f3e8;--bad:#b3392f;--badbg:#f9e4e1}
-@media(prefers-color-scheme:dark){:root{--bg:#121917;--card:#1b2522;--ink:#e6eeea;--mute:#93a39c;--line:#2f3d38;--acc:#5fc2a8;--ok:#6fcf93;--okbg:#1c3a2a;--bad:#ef8a80;--badbg:#3d2220}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
-main{max-width:640px;margin:0 auto;padding:12px 14px 40px}
-header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0 10px}
-.tag{font:600 13px system-ui,sans-serif;color:var(--acc)}
-button{font:600 15px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:44px}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-h1{font-size:20px;line-height:1.35;margin:6px 0 16px;font-weight:600}
-.opt{display:block;width:100%;text-align:left;font:16px/1.4 Georgia,serif;margin:0 0 10px;padding:13px 14px}
-.opt.right{background:var(--okbg);border-color:var(--ok)}
-.opt.wrong{background:var(--badbg);border-color:var(--bad)}
-.exp{margin-top:12px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--bg);font-size:16px}
-nav{display:flex;gap:10px;margin-top:14px}
-nav button{flex:1}
-#go{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-#grid{display:none;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 14px}
-#grid.on{display:grid}
-#grid button{padding:10px 0;min-height:44px}
-#grid .cur{outline:3px solid var(--acc)}
-#grid .r{background:var(--okbg)}#grid .w{background:var(--badbg)}
-.jump{display:none;gap:8px;margin-bottom:10px}.jump.on{display:flex}
-.jump input{flex:1;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-small{color:var(--mute);font-family:system-ui,sans-serif}
+:root{
+  --bg:#E8EDF2; --card:#FFFFFF; --ink:#13202D; --muted:#566574; --line:#C5D0DB;
+  --accent:#1C4E80; --accent-ink:#FFFFFF; --soft:#DCE6F0;
+  --ok:#17724F; --ok-bg:#DDF1E8; --bad:#A8341F; --bad-bg:#F8E1DB;
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1720; --card:#17212C; --ink:#E7EEF5; --muted:#9AAAB9; --line:#2B3947;
+    --accent:#86B6E8; --accent-ink:#0F1720; --soft:#1F2D3B;
+    --ok:#5CCB9B; --ok-bg:#12332A; --bad:#F08D79; --bad-bg:#3A1E19;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+.title{font-size:15px;font-weight:650;letter-spacing:.01em}
+.count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.jump-btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 14px;font-weight:650;font-size:15px}
+.prog{height:4px;background:var(--soft)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+main{max-width:640px;margin:0 auto;padding:18px 16px 8px}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.q{font-family:var(--serif);font-size:20.5px;line-height:1.42;margin:0 0 18px;font-weight:500}
+
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:58px;font-size:16px;line-height:1.38}
+.opt .l{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:-1px}
+.opt .t{flex:1;padding-top:2px}
+.opt .m{flex:0 0 auto;font-weight:800;font-size:18px;line-height:1.2;padding-top:1px}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{background:var(--ok);color:var(--card)}
+.opt.right .m{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{background:var(--bad);color:var(--card)}
+.opt.wrong .m{color:var(--bad)}
+.opt.dim{opacity:.62}
+
+.explain{margin-top:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.5}
+.explain.ok{border-left-color:var(--ok)}
+.explain.no{border-left-color:var(--bad)}
+.explain strong{display:block;margin-bottom:4px}
+.retry{margin-top:12px;background:transparent;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px}
+
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+nav.bottom div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{border-radius:12px;padding:14px;font-weight:700;font-size:16px;border:2px solid var(--accent);background:transparent;color:var(--accent)}
+.nav.primary{background:var(--accent);color:var(--accent-ink)}
+.nav:disabled{opacity:.35;cursor:default}
+
+/* jump sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:none}
+.sheet-wrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(5,12,20,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+.sheet h2{margin:0 0 4px;font-size:18px}
+.sum{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.tile small{position:absolute;top:2px;right:5px;font-size:11px;font-weight:800}
+.tile.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.tile.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.tile.cur{box-shadow:0 0 0 3px var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:12px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sbtn{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:12px;padding:12px;font-weight:650;font-size:15px}
+.sbtn.danger{border-color:var(--line);color:var(--muted)}
+.close{width:100%;margin-top:10px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px;font-weight:700;font-size:16px}
+@media (min-width:520px){.grid{grid-template-columns:repeat(10,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
+
 <header>
-<button id="menu" aria-expanded="false">Jump to…</button>
-<span class="tag" id="score"></span>
+  <div class="bar">
+    <span class="title">ECON 3520 Quiz</span>
+    <span class="count" id="count"></span>
+    <button class="jump-btn" id="openJump" aria-haspopup="dialog">Jump</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
-<div class="jump" id="jump"><input id="num" type="number" inputmode="numeric" min="1" placeholder="Question number"><button id="jgo">Go</button></div>
-<div id="grid"></div>
-<section class="card" aria-live="polite">
-<div class="tag" id="meta"></div>
-<h1 id="q"></h1>
-<div id="opts"></div>
-<div id="exp"></div>
-</section>
-<nav><button id="prev">Back</button><button id="next" id2="n">Next</button></nav>
-<p><small>Progress is not saved. Refreshing resets answers, and the question list keeps its order.</small></p>
-</main>
+
+<main id="main" aria-live="polite"></main>
+
+<nav class="bottom" aria-label="Question navigation">
+  <div>
+    <button class="nav" id="prev">Previous</button>
+    <button class="nav primary" id="next">Next</button>
+  </div>
+</nav>
+
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Jump to a question">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet">
+    <h2>Jump to a question</h2>
+    <p class="sum" id="sum"></p>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span>✓ correct</span><span>✗ wrong</span><span>blank = not answered</span><span>blue ring = you are here</span>
+    </div>
+    <div class="row">
+      <button class="sbtn" id="nextUn">Next unanswered</button>
+      <button class="sbtn danger" id="clearAll">Clear all answers</button>
+    </div>
+    <button class="close" id="closeJump">Back to the question</button>
+  </div>
+</div>
+
 <script>
-// Add more questions by appending to this list: [topic, question, [4 options], correct index (0-3), explanation]
+/* ---------- QUESTION BANK ----------
+   c = correct answer text (null means "None of the above" is correct)
+   w = wrong answers; p = slot (0-2) where the correct answer is shown.
+   "None of the above" is always the last option. */
+const NOTAS=["None of the above","None of the above is correct","None of these is correct"];
 const Q=[
-["Supply","At an interior optimum in the income-leisure model, which condition holds?",["MRS equals the market wage rate","MRS equals the reservation wage","MRS equals non-labour income","MRS equals the hours-to-leisure ratio"],0,"The indifference curve is tangent to the budget line, so willingness to trade equals ability to trade."],
-["Measurement","A worker is off sick and still has a job waiting. How does the labour force survey classify them?",["Employed, since they have a job","Unemployed, since they are not working","Not in the labour force, since not active","Discouraged, since they are not searching"],0,"Employed includes people temporarily away because of illness or leave."],
-["Supply","Non-labour income rises and leisure is a normal good. For someone who keeps working, what happens to hours?",["They fall, driven by a pure income effect","They rise, driven by a substitution effect","They stay put, since the wage is unchanged","They rise, since consumption now costs less"],0,"The budget line shifts out in parallel. The wage is unchanged, so there is no substitution effect."],
-["Regression","A regression reports a low R-squared. What is the most direct reading?",["Other variables help explain the outcome","The slope coefficient must be insignificant","The relationship is spurious, not causal","The sample is too small to estimate"],0,"R-squared is the share of variation explained. Low values leave room for omitted variables. It says nothing about significance or causality."],
-["Supply","Why can two indifference curves of the same person never cross?",["Crossing would imply inconsistent preferences","Crossing would violate the budget constraint","Crossing would make the MRS equal the wage","Crossing would remove the corner solution"],0,"A crossing point would sit on two utility levels at once, so one bundle would be ranked above and equal to another."],
-["Measurement","An unemployed person gives up searching and leaves the labour force. Which statistic is unchanged?",["Employment rate","Unemployment rate","Labour force participation rate","Number in the labour force"],0,"Employment and the eligible population do not change. UR and LFPR both fall."],
-["Supply","Wage rises and the income and substitution effects are exactly equal in size. What does the individual supply curve look like at that point?",["Vertical, since hours do not change","Flat, since the wage is fixed","Upward sloping, since wages are higher","Backward bending, since income dominates"],0,"Equal and opposite effects leave hours unchanged, so the curve is vertical there."],
-["Supply","A wage increase hits someone who did not work before. Which statement is correct about their participation?",["They enter only if the new wage exceeds their reservation wage","They enter only if the substitution effect beats the income effect","They enter whenever their income effect is negative","They enter only if leisure is an inferior good"],0,"Participation is decided by wage versus reservation wage. The income and substitution trade-off matters only for hours of those already working."],
-["Data","Tracking the same households in Ontario, BC and Quebec across many years is an example of which data type?",["Panel data, with both dimensions","Time-series data, since years vary","Cross-sectional data, since provinces vary","Aggregate data, since provinces are pooled"],0,"Panel data follows the same units over time, combining time-series and cross-sectional features."],
-["Regression","Two variables move together almost perfectly in the data. What can you conclude?",["They are correlated, but causality needs more work","One of them must be causing the other","The regression slope is statistically significant","A third variable must be driving both"],0,"Correlation can be spurious or driven by omitted factors. Causal claims need stronger methods."],
-["Supply","What does it mean if a person's reservation wage rises when non-labour income rises?",["Leisure becomes more valuable at the margin when at T","The market wage must have fallen","The budget line has pivoted, not shifted","Consumption has become less valuable at T"],0,"With more income, the MRS at L = T is higher, so a higher wage is needed to coax them into working."],
-["Supply","Which description fits a corner solution in the labour-leisure model?",["MRS at L = T exceeds the market wage","MRS equals the wage at some L below T","The budget line touches no indifference curve","Hours worked are positive but very small"],0,"The person values the first hour of leisure-given-up more than the wage pays, so they stay at L = T and do not participate."],
-["Measurement","Which best describes the intensive margin of labour supply?",["Hours worked among those who are working","The share of people who choose to work","The count of people searching for work","The change in wages across occupations"],0,"The extensive margin is participation. The intensive margin is hours conditional on working, so it ignores non-workers."],
-["Elasticity","Total (uncompensated) elasticity is positive. What must be true?",["The substitution effect outweighs the income effect","The income effect outweighs the substitution effect","The two effects are exactly equal","Leisure must be an inferior good"],0,"Total elasticity is roughly the substitution elasticity plus the (negative) income elasticity, so a positive total means substitution dominates."],
-["Regression","A coefficient is 3.0 with a standard error of 2.5. What is the usual rule-of-thumb verdict?",["Probably not significant, since it is under twice the SE","Significant, since the coefficient is positive","Significant, since it is larger than the SE","Cannot tell without the R-squared"],0,"The rule of thumb needs the coefficient to be at least about twice the standard error. R-squared is not needed for this check."],
-["Policy","A lump-sum demogrant is paid to everyone regardless of work. What is its effect on a worker's hours?",["Hours fall through a pure income effect","Hours rise through a substitution effect","Hours rise since the wage is higher","Hours stay put, since the wage is unchanged"],0,"The grant raises non-labour income, shifting the budget line out in parallel and leaving the slope alone."],
-["Supply","Which is exogenous to the individual in the basic model?",["Non-labour income","Hours of leisure","Consumption","Hours worked"],0,"Wage, non-labour income, preferences and total time are given. Consumption, leisure and hours are chosen."],
-["Measurement","In a downturn, a spouse starts looking for work to make up for a partner's lost job. What is this called?",["The added worker effect","The discouraged worker effect","Hidden unemployment","The substitution effect"],0,"Added workers enter the labour force, which raises LFPR."],
-["Supply","Leisure is an inferior good. Non-labour income rises. What happens to hours?",["Hours rise, since the income effect reverses","Hours fall, since income is higher","Hours stay put, since the wage is fixed","Hours fall, since substitution dominates"],0,"With inferior leisure, more income means less leisure, so more hours. The usual negative income effect flips."],
-["Regression","What does OLS choose when it fits a line?",["The intercept and slope minimizing squared residuals","The intercept and slope maximizing R-squared only","The line that passes through every data point","The line that minimizes the sum of raw residuals"],0,"OLS minimizes the sum of squared residuals. Raw residuals would cancel out."],
-["Policy","A benefit is clawed back at 100 percent for every dollar earned. What does a worker gain from working a few hours?",["Nothing, since each dollar earned is offset","A lower wage, since the benefit is fixed","A bigger income effect, since pay is higher","Extra leisure, since the benefit is taxed"],0,"Net income stays flat until the benefit is exhausted, so nobody chooses small positive hours."],
-["Elasticity","Which pair has the correct signs?",["Income elasticity negative, compensated elasticity positive","Income elasticity positive, compensated elasticity negative","Both negative, since leisure is normal","Both positive, since wages are higher"],0,"A normal-good leisure gives a negative income elasticity. A compensated change holds utility fixed, so only substitution remains, which is positive."],
-["Measurement","Discouraged workers leave the labour force. What happens to the measured unemployment rate?",["It falls, hiding weakness in the market","It rises, since fewer people are working","It is unchanged, as employment is fixed","It rises, since the labour force grows"],0,"They leave the numerator and denominator of UR, so UR looks better. This is hidden unemployment."],
-["Supply","A wage increase pivots the budget line. How does that differ from a rise in non-labour income?",["A pivot changes the slope, not just the position","A pivot shifts the line in parallel","A pivot removes the corner solution","A pivot changes the indifference curve shape"],0,"The slope is the wage. Only a wage change tilts the line, so only a wage change has a substitution effect."],
-["Data","Which data type is most appropriate to study how the unemployment rate in one country evolved over decades?",["Time-series data","Cross-sectional microdata","Panel data across firms","Experimental data"],0,"One unit followed over time is a time series."],
-["Policy","A negative income tax guarantees a minimum income that shrinks as earnings rise. How does it move the budget line?",["It raises the intercept and flattens the slope","It raises the intercept and steepens the slope","It lowers the intercept and flattens the slope","It leaves the intercept and flattens the slope"],0,"The guarantee raises income at L = T, while the implicit tax rate cuts the net wage. Both effects push hours down."],
-["Supply","Which statement about the reservation wage is correct?",["Participation requires a market wage above it","It always equals the market wage","It falls when non-labour income rises","It is the MRS at the interior optimum"],0,"It is the MRS at L = T. A market wage above it makes some work worthwhile."],
-["Regression","Women's participation is 18.62 plus 4.12 times ln(GNI). A one-unit rise in ln(GNI) is linked to what change?",["A 4.12 percentage point rise in participation","A 4.12 percent rise in participation","A 18.62 point rise in participation","A one-unit rise in participation"],0,"The slope is in the units of the dependent variable, which is percentage points. Association, not necessarily cause."],
-["Policy","Why can a wage subsidy raise hours for some workers?",["It raises the net wage, so substitution can dominate","It raises non-labour income, so leisure rises","It lowers the wage, so work becomes cheaper","It removes the income effect entirely"],0,"A higher net wage brings both effects. When substitution wins, hours rise, especially in the phase-in range."],
-["Measurement","Which activity counts as employment in the labour force survey?",["Paid self-employment","Volunteering at a charity","Caring for your own children","Full-time study without pay"],0,"Employment means working for pay, including self-employment. Volunteer and home work do not count."],
-["Supply","Why are indifference curves downward sloping?",["Giving up leisure needs more consumption to keep utility equal","Consumption and leisure always cost the same","More of both goods lowers total utility","The wage falls as leisure rises"],0,"Both are goods. Less of one must be offset by more of the other to stay on the same curve."],
-["Regression","Which correlation shows the stronger linear relationship?",["Negative 0.9","Positive 0.2","Positive 0.3","They are equally strong"],0,"Strength depends on absolute value. The sign only gives direction."],
-["Supply","In the basic model, what is income at L = T on the budget line?",["Non-labour income","The wage times total time","Zero","Consumption at the optimum"],0,"At L = T the person works zero hours, so only non-labour income remains."],
-["Measurement","Which person is excluded from the eligible population (POP)?",["Someone living in a prison","A retired person aged 70","A student aged 16","A stay-at-home parent"],0,"POP is the non-institutionalized civilian population aged 15 and over. Retirees, students and parents are included, as non-participants."],
-["Elasticity","If leisure is an inferior good, what is the sign of the income elasticity of labour supply?",["Positive","Negative","Zero","Undefined"],0,"More non-labour income lowers leisure demand, so hours rise."],
-["Data","Why do economists value panel data over a single cross-section?",["It follows the same people as circumstances change","It has more variables than any survey","It is always free of measurement error","It removes the need for regression"],0,"Seeing the same units across time helps separate individual differences from changes."],
-["Supply","A wage rises. Why does the substitution effect raise hours?",["Leisure now has a higher opportunity cost","The person has more income to spend","Non-labour income has risen too","The reservation wage has fallen to zero"],0,"Each hour of leisure costs more forgone earnings, so the person substitutes toward work."],
-["Measurement","A worker loses a job and starts searching. What happens to LFPR and UR?",["LFPR is unchanged and UR rises","LFPR falls and UR rises","LFPR is unchanged and UR falls","LFPR rises and UR rises"],0,"They move from E to U within LF, so LF is unchanged and U rises."],
-["Regression","What does the error term capture?",["Everything affecting the outcome that is left out of the model","Mistakes made when entering the data","The gap between the intercept and zero","The standard error of the slope"],0,"Omitted variables and randomness are lumped into e."],
-["Policy","How does a refundable credit's phase-out range affect hours?",["The falling net wage pushes hours down","The rising net wage pushes hours up","Only the income effect changes hours","It has no effect on the budget line"],0,"Benefits shrink as earnings rise, which cuts the net wage. The extra income also raises leisure. Both reduce hours."],
-["Supply","Which worker is most likely to quit after non-labour income rises?",["One whose wage barely exceeds the reservation wage","One whose wage far exceeds the reservation wage","One with the steepest budget line","One who already works the most hours"],0,"The reservation wage rises, and a marginal worker is the first to fall below it."],
-["Elasticity","Why is the compensated elasticity positive?",["Utility is held fixed, so only substitution remains","Leisure is always a normal good","Income effects are always negligible","Wages and hours are always positively linked"],0,"Compensation removes the income effect. A higher wage then only pulls toward work."],
-["Measurement","Discouraged workers dominate added workers in a downturn. What happens to LFPR?",["It falls","It rises","It stays put","It becomes undefined"],0,"Net exits from the labour force lower participation."],
-["Supply","Can a wage increase push a current worker out of the labour force?",["No, since the wage stays above the reservation wage","Yes, since the income effect always dominates","Yes, since leisure is inferior","Only if non-labour income also rises"],0,"A rising wage widens the gap over the reservation wage. Hours may fall, but they stay positive."],
-["Regression","What is a spurious correlation?",["A link where neither variable affects the other","A link that is statistically insignificant","A link with a low R-squared","A link between two dependent variables"],0,"The variables move together by coincidence or because of a third factor, not because of a causal link."],
-["Policy","Which change has a pure income effect on hours?",["A lump-sum grant to everyone","A cut in the net wage","A refundable wage credit","A rise in the clawback rate"],0,"Only a lump-sum payment shifts the budget line without tilting it."],
-["Supply","The income-leisure decomposition draws a hypothetical line E'. What does it hold fixed?",["The old utility level at the new wage","The old income at the new wage","The old wage at a new utility level","The old hours at the new wage"],0,"This isolates the pure substitution effect from the income effect."],
-["Data","Which best describes cross-sectional data?",["Many units measured at one point in time","One unit measured over many years","The same units measured over many years","Only government averages"],0,"A snapshot of many individuals or regions. It has no time dimension."],
-["Measurement","Which statement about ER and LFPR must hold?",["ER is never larger than LFPR","ER is never smaller than LFPR","ER equals LFPR when UR is positive","ER equals one minus UR"],0,"E is part of LF and both use POP as the denominator."],
-["Policy","The clawback rate falls from 100 percent to 50 percent. What happens to the net wage?",["It rises from zero to half the market wage","It rises to the full market wage","It stays at zero","It falls to half the market wage"],0,"Each dollar earned now cuts the benefit by only 50 cents, so the worker keeps the rest."],
-["Supply","When does the individual supply curve bend backward?",["When the income effect outweighs substitution","When substitution outweighs the income effect","When both effects are zero","When leisure is an inferior good"],0,"A higher wage then lowers hours."],
-["Regression","What is the standard error used for?",["Judging whether the coefficient differs from zero","Measuring the share of variation explained","Choosing the intercept in OLS","Proving causation"],0,"Comparing a coefficient with its SE shows how precisely it is estimated."],
-["Supply","A higher wage does what to the budget line, with leisure on the horizontal axis?",["It makes the line steeper","It makes the line flatter","It shifts the line in parallel","It rotates the line about T"],0,"Slope equals the wage. The line pivots around the point at L = T."],
-["Elasticity","How is the total (uncompensated) elasticity defined?",["Percent change in hours from a 1 percent wage rise","Percent change in wage from a 1 percent hours rise","Dollar change in hours from a wage rise","Percent change in income from a hours rise"],0,"It is the response of hours to wages with both effects operating."],
-["Regression","Higher R-squared in model A than model B means what?",["A explains a larger share of the variation in the outcome","A shows a causal link and B does not","A has more significant coefficients","A has a steeper slope"],0,"R-squared measures fit only."],
-["Policy","What does a demogrant do to participation?",["It lowers it, since reservation wages rise","It raises it, since income is higher","It leaves it unchanged, since the wage is fixed","It raises it, since the net wage is higher"],0,"Higher non-labour income raises the reservation wage, so some marginal workers stop participating."],
-["Measurement","What makes unemployment hidden?",["Discouraged workers who stopped searching","Workers on paid leave","Self-employed workers","Workers in part-time jobs"],0,"They lower measured unemployment even though they would like work."],
-["Supply","Moving to a higher indifference curve means what?",["Higher utility","Higher income, with lower utility","Higher leisure, with lower utility","A steeper budget line"],0,"Curves further from the origin show more of at least one good, with none less."],
-["Measurement","Employment rises, yet the unemployment rate also rises. Is that possible?",["Yes, if the labour force grows faster","Yes, if the eligible population shrinks","No, since more jobs always cut unemployment","No, since UR depends only on employment"],0,"UR is U/LF. New entrants who do not find jobs add to U even as E grows."],
-["Regression","What does the intercept in a simple regression show?",["The predicted outcome when X equals zero","The change in the outcome per unit of X","The share of variation explained","The precision of the slope"],0,"It is the fitted value of Y at X = 0. The slope gives the per-unit change."],
-["Supply","Why are indifference curves convex to the origin?",["People prefer balanced bundles, so MRS diminishes","People prefer more leisure at every wage","Consumption is cheaper than leisure","Budget lines are always straight"],0,"With plenty of one good, people give up more of it to get a little of the other."],
-["Measurement","A part-time worker wants more hours but cannot get them. How are they classified?",["Employed","Unemployed","Not in the labour force","Discouraged"],0,"The survey counts anyone working for pay as employed, whatever their hours preference."],
-["Regression","Participation raises income, and income raises participation. What problem is this?",["Reverse causality","Spurious correlation only","A low R-squared","Measurement of the intercept"],0,"The causal arrow runs both ways, so the slope cannot be read as a one-way effect."],
-["Supply","A wage falls for someone currently working. What do the two effects do to hours?",["Income effect raises, substitution effect lowers","Income effect lowers, substitution effect raises","Both effects raise hours","Both effects lower hours"],0,"Lower wage means a poorer person who wants more income, but cheaper leisure."],
-["Elasticity","Everything else equal, a more negative income elasticity leads to what total elasticity?",["A lower total elasticity","A higher total elasticity","The same total elasticity","An undefined total elasticity"],0,"Total is the substitution response plus the income response, so a bigger negative income term pulls it down."],
-["Policy","Why does a perfectly targeted benefit with full clawback reduce work incentives?",["Earnings are fully offset until the benefit is gone","Wages are cut by the tax system","Non-labour income falls","Leisure becomes more costly"],0,"The net wage is zero over the clawback range, so nobody chooses hours there."],
-["Measurement","Which change leaves the unemployment rate unaffected?",["A retired person staying retired","An unemployed person finding work","A worker losing a job","A student starting to search"],0,"People outside the labour force are in neither the numerator nor the denominator."],
-["Supply","Moving along one indifference curve captures which effect?",["Substitution effect","Income effect","Participation effect","Wealth effect"],0,"Utility stays constant, so only the change in relative price drives the move."],
-["Policy","Why do targeted benefits distort work more than universal ones?",["Clawbacks act like a tax on earnings","They raise the wage rate","They remove non-labour income","They increase total time T"],0,"A universal grant is lump-sum. A targeted one shrinks as you earn, which lowers the net wage."],
-["Regression","A variable affects both X and Y but is left out. What follows?",["The slope on X may be biased","R-squared must be zero","The intercept must be zero","The standard error disappears"],0,"The slope picks up part of the omitted variable's effect."],
-["Supply","Leisure rises by two hours. What happens to hours worked, with T fixed?",["They fall by two","They rise by two","They stay the same","They double"],0,"T equals L plus h, so a rise in one is a fall in the other."],
-["Policy","In the phase-in range of a refundable credit, what dominates?",["Substitution, so hours rise","Income, so hours fall","Neither, so hours are fixed","Participation, so hours fall"],0,"The net wage rises sharply, and the substitution effect wins."],
-["Measurement","Which question is about the extensive margin?",["Do more mothers choose to work?","Do workers put in longer weeks?","Do wages rise with seniority?","Do firms post more vacancies?"],0,"Participation is the extensive margin. Hours conditional on working is the intensive one."],
-["Supply","A person values leisure more than before. What happens to their reservation wage?",["It rises","It falls","It stays the same","It equals the wage"],0,"The MRS at L = T rises, so a higher wage is needed to make working worthwhile."],
-["Regression","Why use the logarithm of income as a regressor?",["It turns large gaps into proportional differences","It guarantees a causal reading","It removes the need for an intercept","It raises R-squared automatically"],0,"Rich and poor countries differ hugely in levels. Logs make the comparison proportional."],
-["Policy","What explains the flat range of a refundable credit?",["The wage is unchanged and income rises, so hours fall","The wage rises and income is unchanged","The wage falls and income falls","Both rise, so hours rise"],0,"The subsidy stops growing, so only the income effect remains."],
-["Elasticity","What does a larger compensated elasticity say about labour supply?",["Hours respond more strongly to the pure price of leisure","Hours respond less to the wage","Leisure is more inferior","The income effect disappears"],0,"It measures the response once income effects are removed."],
-["Supply","Two people have the same wage and non-labour income but different hours. Why?",["Their preferences differ","Their budget lines differ","Their total time differs","Their wages differ"],0,"The budget constraint is identical, so choices differ because of the utility functions."],
-["Regression","What usually happens to standard errors as the sample grows?",["They tend to shrink","They tend to grow","They are fixed","They become the coefficient"],0,"More data give more precise estimates."],
-["Measurement","Which problem does aggregate (time-series) data have for studying individuals?",["It hides differences between people","It has no time dimension","It lacks any wages","It cannot be graphed"],0,"Averages mix together people with different choices."],
-["Policy","Why does an NIT lower hours for most recipients?",["It lowers the net wage and raises guaranteed income","It raises the net wage and lowers income","It raises T and lowers L","It lowers consumption"],0,"Both the substitution and income effects point toward less work."],
-["Supply","A wage rises and leisure is normal. What does the income effect do?",["Raises leisure and lowers hours","Lowers leisure and raises hours","Raises both leisure and hours","Leaves both unchanged"],0,"The person is richer and buys more leisure."],
-["Policy","Why can a refundable credit beat full clawback for the worker?",["It keeps the return to working positive","It removes all taxes","It lowers the reservation wage to zero","It raises the intercept only"],0,"Higher utility is reachable because working is rewarded rather than offset."],
-["Supply","What is the typical shape of the individual supply curve as wages rise from low to high?",["Upward sloping, then possibly bending back","Backward bending, then upward sloping","Always vertical","Always downward sloping"],0,"Substitution tends to dominate first, and income effects grow as earnings rise."],
-["Measurement","A measure falls only because people stop looking for work. What is the key concern?",["It may reflect exits, not better labour markets","It must reflect more jobs","It is unrelated to participation","It shows higher added worker effects"],0,"Check participation alongside unemployment before concluding the market improved."],
-["Policy","A demogrant affects which workers' participation most?",["Those near their reservation wage","Those far above it","Those with the most hours","Those with the highest wages"],0,"The reservation wage rises with non-labour income, so marginal workers exit."],
-["Supply","A wage rises for someone currently not working. Which statement is right?",["Entry happens only if the new wage exceeds their reservation wage","They enter whenever substitution beats income","They enter whenever leisure is normal","They never enter"],0,"Participation depends on whether the wage clears the reservation wage."],
-["Regression","A model's R-squared is high but one coefficient is tiny relative to its SE. What fits?",["The model fits overall, but that variable is not significant","The variable is highly significant","The model must have no omitted variables","The intercept is wrong"],0,"Overall fit and individual significance are separate checks."],
-["Elasticity","Elastic labour supply means what?",["Hours respond a lot to wage changes","Hours do not change with wages","Wages respond to hours","Income is fixed"],0,"A large percentage change in hours follows a 1 percent wage change."],
-["Supply","T is the total time available. What does it split into?",["Leisure and hours worked","Wages and consumption","Income and leisure","Hours and wages"],0,"T = L + h. Consumption is financed by working hours."],
-["Policy","Why can a wage subsidy raise participation?",["It raises the market wage above reservation wages","It raises non-labour income","It lowers the net wage","It cuts T"],0,"More people find the wage worth taking."]
+{t:"Intro & institutions",q:"In the basic competitive labour market model, which statement holds at the equilibrium wage?",
+ c:"Quantity supplied equals quantity demanded, so willing workers find jobs",
+ w:["Firms want to hire more workers than are willing to work at that wage","Workers collectively hold enough power to push pay above equilibrium"],p:0,
+ e:"At w* supply equals demand: everyone willing to work finds a job and every firm fills its openings. The wrong choices describe a shortage or market power, which the neoclassical model assumes away."},
+{t:"Labour supply",q:"Maya would give up $15 of consumption to avoid her first hour of work (her reservation wage). The market wage is $12. What does she do?",
+ c:"She does not participate, since the market wage is below her reservation wage",
+ w:["She works a few hours, since any positive wage beats having no earnings at all","She works full-time, because her MRS is larger than the going market wage"],p:1,
+ e:"Her reservation wage (the MRS when hours = 0) is $15, above the $12 market wage, so she takes the corner solution and stays out. Trap: a positive wage only matters if it beats the reservation wage."},
+{t:"Human capital",q:"A training program costs $500 up front (no forgone earnings) and raises earnings by $100 every year forever. Roughly what is its internal rate of return?",
+ c:null,w:["About 5 percent per year","About 10 percent per year","About 50 percent per year"],p:0,
+ e:"With benefits lasting forever, IRR ≈ annual gain ÷ cost = 100 ÷ 500 = 20 percent. None of the listed rates match."},
+{t:"Wage gaps",q:"In a competitive market with free entry, what does the taste-based discrimination model predict in the long run?",
+ c:"Non-discriminating firms earn more profit and drive discriminators out",
+ w:["Discriminating firms save on wages and gradually expand their market share","Segregation persists indefinitely because the costs fall only on workers"],p:2,
+ e:"Discriminators act as if they pay an extra cost, so their profits are lower and non-discriminating firms outcompete them. Persistent discrimination needs non-competitive features such as queues or unions."},
+{t:"Immigration",q:"A new immigrant cohort earns 40 in year 1 and 48 in year 6, while native-born earnings grow by 3 over those years. An older cohort, which arrived five years earlier, earns 50 in year 1. What is the quasi-panel estimate of five-year assimilation?",
+ c:"A gain of 5, after subtracting the growth in native earnings",
+ w:["A gain of 8, the cohort’s own raw increase in earnings","A gain of 10, the gap to the older cohort’s year-1 earnings"],p:0,
+ e:"Quasi-panel: follow the cohort (48 − 40 = 8) and subtract native growth (3) to get 5. The cross-section answer (50 − 40 = 10) assumes the new cohort will resemble the older one, which overstates assimilation when entry earnings have been falling."},
+{t:"Inequality",q:"On a unit-square Lorenz diagram, the area between the 45-degree line and the Lorenz curve is 0.1. What is the Gini coefficient?",
+ c:"0.2, since the shaded area is divided by the triangle’s area of 0.5",
+ w:["0.1, since the Gini coefficient equals the area between the two lines","0.05, since the shaded area is halved before the Gini is reported"],p:1,
+ e:"Gini = shaded area ÷ triangle area. The triangle is ½ × 1 × 1 = 0.5, so 0.1 ÷ 0.5 = 0.2."},
+{t:"Unemployment",q:"Each year 6 percent of the labour force becomes unemployed, and a typical spell lasts half a year. Using UR = incidence × duration, what is the unemployment rate?",
+ c:"3 percent, found by multiplying incidence by duration in years",
+ w:["12 percent, found by dividing incidence by duration in years","6 percent, because incidence alone fixes the unemployment rate"],p:2,
+ e:"UR = I × D = 0.06 × 0.5 = 0.03. Incidence and duration have to be in consistent time units."},
+{t:"Data & methods",q:"In a regression of ln(wage) on years of schooling, the schooling coefficient is 0.08. Which interpretation is correct?",
+ c:null,w:["One more year of schooling raises the wage by 0.08 percent","One more year of schooling raises the wage by 80 percent","One more year of schooling raises the wage by 0.8 percent"],p:0,
+ e:"In a log-wage regression, 0.08 means roughly 8 percent more pay per year of schooling (a log difference × 100 ≈ a percent difference). Watch the units: 0.08 is not 0.08 percent."},
+
+{t:"Intro & institutions",q:"A worker at a federally regulated firm lives in a province whose minimum wage is above the federal minimum. What must she be paid at least?",
+ c:"The higher of the provincial and the federal minimum wage",
+ w:["The federal minimum wage only, since her employer is federal","The provincial minimum wage only, since she lives in a province"],p:1,
+ e:"Federal-jurisdiction employees must be paid the higher of the provincial and federal minimum wages."},
+{t:"Labour supply",q:"A worker’s hours stay exactly the same after a wage increase. Which explanation fits the income–leisure model?",
+ c:"The income effect and the substitution effect exactly cancel out",
+ w:["Leisure is an inferior good for this particular worker’s tastes","The wage change shifts the budget constraint only in parallel"],p:2,
+ e:"Unchanged hours means the two effects offset (a vertical stretch of the supply curve). A parallel shift is what non-labour income does; a wage change rotates the budget line. If leisure were inferior, both effects would push hours up."},
+{t:"Human capital",q:"Why are firms generally unwilling to pay for general training?",
+ c:"Trained workers can take the skills elsewhere and demand higher pay",
+ w:["General skills make workers less productive at the firm itself","Governments require firms to repay workers for all training costs"],p:0,
+ e:"General skills are portable, so a trained worker can demand a higher wage or leave, and the firm cannot recoup its investment. Workers usually bear the cost (for example through lower pay during training)."},
+{t:"Wage gaps",q:"Men’s mean log wage is 3.0 and women’s is 2.6. If women’s characteristics were rewarded at men’s pay rates, their mean log wage would be 2.9. What is the unexplained component of the gap?",
+ c:null,w:["0.1, the part from differences in characteristics","0.2, half of the raw gap in mean log wages","0.4, the entire raw gap in mean log wages"],p:0,
+ e:"Explained = 3.0 − 2.9 = 0.1. Unexplained = 2.9 − 2.6 = 0.3. The 0.3 is not offered, and 0.1 is the trap (it is the explained part)."},
+{t:"Immigration",q:"In Express Entry, what are Comprehensive Ranking System (CRS) scores meant to capture?",
+ c:"An applicant’s predicted labour market earnings once in Canada",
+ w:["How strong the applicant’s family ties in Canada already are","How severe the applicant’s humanitarian need is back home"],p:1,
+ e:"CRS scores predict earnings in Canada, which lets the government rank economic-class applicants. Family and refugee classes serve other goals."},
+{t:"Inequality",q:"Which of these statements is normative rather than positive?",
+ c:"Governments should aim to give lower earners a larger share",
+ w:["Earnings gaps between education groups widened as skill demand rose","Disposable income is more equally distributed than market income"],p:0,
+ e:"Statements about what ought to be done are normative (value judgements). The other two can in principle be checked against data, so they are positive."},
+{t:"Unemployment",q:"A mill closes, and its laid-off workers lack the skills needed for the region’s vacancies. Which type of unemployment is this?",
+ c:"Structural, because workers’ skills do not match available jobs",
+ w:["Frictional, because workers are in normal search between jobs","Cyclical, because weak overall demand destroyed the jobs"],p:2,
+ e:"A skills mismatch with the jobs on offer is structural unemployment. Frictional is short-term search; cyclical comes from the business cycle."},
+{t:"Data & methods",q:"Statistics Canada follows the same 2,000 people for ten years, recording each person’s earnings every year. What type of data is this?",
+ c:"Panel data, because the same people are observed repeatedly",
+ w:["Cross-sectional data, because everyone is sampled at one time","Aggregate time series, because earnings vary across years"],p:0,
+ e:"Following the same individuals over time is panel (longitudinal) data. A cross-section is one point in time; an aggregate time series tracks economy-wide numbers."},
+
+{t:"Intro & institutions",q:"When judging whether pandemic income supports were worth their cost, why must analysts consider the counterfactual?",
+ c:"Costs must be compared with what would have happened without them",
+ w:["The programs’ true dollar cost can only be known many years later","Only workers who lost their jobs received any support payments"],p:2,
+ e:"A large price tag means little by itself. Analysts compare with the outcome absent the programs (for example a deep, prolonged recession)."},
+{t:"Labour supply",q:"A lottery win raises a worker’s non-labour income but leaves the wage unchanged. Assuming leisure is a normal good, what happens?",
+ c:"Participants cut hours, and some may drop out as reservation wages rise",
+ w:["Hours rise, because the substitution effect now dominates the choice","Nothing changes, because the wage that prices leisure is unchanged"],p:1,
+ e:"More non-labour income is a pure income effect: with normal leisure, hours fall. It also raises reservation wages, so some participants exit. The wage (and so the substitution effect) has not changed."},
+{t:"Human capital",q:"What does the sheepskin effect describe?",
+ c:"Earnings jump on completing a degree, beyond the extra year’s value",
+ w:["Each year of schooling raises pay by exactly the same amount","Employers reward experience more than any amount of schooling"],p:1,
+ e:"If education works partly as a signal or filter, credentials matter beyond the skills learned, so pay jumps at completion."},
+{t:"Wage gaps",q:"An employer pays a woman less because women on average quit more often, though this woman never will. Which theory is this?",
+ c:"Statistical discrimination: using group averages to judge individuals",
+ w:["Taste-based discrimination: dislike of working alongside the group","Crowding: women are pushed into a small set of occupations only"],p:0,
+ e:"Judging an individual by a group average is statistical discrimination. Taste-based comes from prejudice; crowding comes from segregation into few jobs."},
+{t:"Immigration",q:"Card studied the Mariel boatlift, when many low-skilled Cubans arrived in Miami in 1980, by comparing Miami with similar cities. What did he find?",
+ c:null,w:["Large wage declines for low-skilled workers who were already there","A clear rise in Miami’s unemployment relative to other cities","Sharply higher wages for natives as labour became more plentiful"],p:0,
+ e:"Card found no detectable adverse effect on Miami’s wages or unemployment, even for low-skilled workers. Every listed result is wrong."},
+{t:"Inequality",q:"Comparing Canada’s Gini coefficients for market and disposable income, which is generally true?",
+ c:"Disposable income is more equal, since taxes and transfers redistribute",
+ w:["Disposable income is less equal, since taxes fall most on low earners","They are equal, because both measures use the same earnings data"],p:2,
+ e:"Taxes and transfers redistribute income, so the disposable-income Gini is lower than the market-income Gini."},
+{t:"Unemployment",q:"In a deep recession many jobless people give up searching and leave the labour force. What happens to the measured unemployment rate?",
+ c:"It falls, hiding some of the true weakness (hidden unemployment)",
+ w:["It rises, since a smaller fraction of the population holds jobs","It is unchanged, because they were never counted as unemployed"],p:1,
+ e:"Discouraged workers are no longer in the labour force, so they are no longer counted as unemployed. The rate falls even though conditions worsened."},
+{t:"Data & methods",q:"Of 200 people in the eligible population, 90 are employed and 10 are unemployed. What is the employment rate?",
+ c:null,w:["50 percent of the eligible population","10 percent of the eligible population","90 percent of the eligible population"],p:0,
+ e:"ER = employed ÷ eligible population = 90 ÷ 200 = 45 percent. The 50 percent is the participation rate (100 ÷ 200) and the 10 percent is the unemployment rate (10 ÷ 100)."},
+
+{t:"Intro & institutions",q:"What does adding search frictions to the competitive model allow?",
+ c:"Unemployed workers and unfilled vacancies can coexist in equilibrium",
+ w:["Unemployment to disappear as soon as wages adjust fully downward","Every firm to pay an identical wage regardless of firm size or sector"],p:0,
+ e:"Search and matching models (Diamond, Mortensen, Pissarides) produce equilibria with unemployed workers and vacancies at the same time."},
+{t:"Labour supply",q:"A person has 10 hours available per day, earns $8 per hour, and has $20 of non-labour income. What is the maximum daily consumption she can afford?",
+ c:null,w:["$80, her labour earnings from working all 10 hours","$28, her hourly wage plus her non-labour income","$200, her non-labour income times the 10 hours"],p:0,
+ e:"Maximum consumption = wage × time + non-labour income = 8 × 10 + 20 = $100. The budget line’s slope is the wage, and its top end includes non-labour income."},
+{t:"Human capital",q:"Innate ability raises both schooling and earnings and is not controlled for in a wage regression. What happens to the estimated schooling coefficient?",
+ c:"Biased upward, since it partly credits schooling for ability’s effect",
+ w:["Biased downward, since more able people tend to need less schooling","Unbiased, because ability and schooling are different variables"],p:2,
+ e:"An omitted factor that raises both schooling and earnings pushes the schooling coefficient up (ability bias)."},
+{t:"Wage gaps",q:"Under the crowding theory, how can women earn less even if each is paid her marginal product?",
+ c:"Excess labour supply in their jobs lowers marginal productivity there",
+ w:["Employers in those jobs secretly pay a premium to male workers","Women always choose lower pay in exchange for extra leisure time"],p:1,
+ e:"Crowding floods a few occupations with workers, which depresses marginal productivity and wages in those jobs, even with no employer paying below marginal product."},
+{t:"Immigration",q:"Why would small income tax cuts do little to stop skilled emigration to a higher-paying country?",
+ c:"The lifetime earnings gap is large relative to small tax savings",
+ w:["Skilled workers are mostly indifferent to differences in earnings","The destination country always raises taxes to offset the cuts"],p:0,
+ e:"A career-long earnings advantage adds up to a very large amount, so small changes in marginal tax rates barely move it."},
+{t:"Inequality",q:"The 90:50 wage ratio rises over time while the 50:10 ratio stays flat. What does this show?",
+ c:"Inequality grew mainly between the top and the middle of the distribution",
+ w:["Inequality grew mainly between the middle and the bottom of the distribution","Overall wage inequality must have fallen since one ratio is flat"],p:2,
+ e:"90:50 compares the top with the middle; 50:10 compares the middle with the bottom. One rising and one flat locates where inequality is growing, not that it fell."},
+{t:"Unemployment",q:"What does an outward shift of the Beveridge curve suggest?",
+ c:"Matching worsened: more unemployment for the same vacancy rate",
+ w:["Matching improved: less unemployment for the same vacancy rate","The economy simply moved along the curve during a recession"],p:1,
+ e:"An outward shift means higher unemployment alongside the same vacancies, so matching is worse. Cyclical changes are movements along the curve."},
+{t:"Data & methods",q:"What does the Ordinary Least Squares (OLS) estimator choose?",
+ c:"Intercept and slope that minimize the sum of squared residuals",
+ w:["Intercept and slope that force every residual to equal zero","Slope and intercept that maximize the number of points on the line"],p:0,
+ e:"OLS picks the line that minimizes the sum of squared residuals. It does not force residuals to zero."},
+
+{t:"Intro & institutions",q:"Conventional equal pay legislation in Canadian jurisdictions compares pay for which workers?",
+ c:"Workers doing the same job within the same establishment",
+ w:["Any jobs judged to have equal value across a whole industry","Workers with identical education levels at different employers"],p:2,
+ e:"Conventional equal pay laws cover the same job in the same establishment. Comparing different jobs of equal value is pay equity."},
+{t:"Labour supply",q:"A 10 percent wage increase raises a worker’s hours by 2 percent. What is the total (uncompensated) elasticity of labour supply?",
+ c:null,w:["0.02, the proportional change in hours","2.0, the percentage change in hours","5.0, the wage change divided by the hours change"],p:0,
+ e:"Elasticity = percent change in hours ÷ percent change in wage = 2 ÷ 10 = 0.2. The listed values all mishandle the units."},
+{t:"Human capital",q:"Using the perpetuity shortcut Y/r, what is a stream of $50 per year forever worth today at a 10 percent interest rate?",
+ c:"About $500 in present value",
+ w:["About $55 in present value","About $5,000 in present value"],p:1,
+ e:"Y ÷ r = 50 ÷ 0.10 = $500."},
+{t:"Wage gaps",q:"Which statement about the choice of counterfactual in an Oaxaca decomposition is correct?",
+ c:null,w:["The explained and unexplained parts are identical either way","Only the explained part changes, while the unexplained part is fixed","The total wage gap itself changes when the counterfactual changes"],p:0,
+ e:"Both parts can change with the counterfactual, but they always add up to the same total gap. So none of these statements is right."},
+{t:"Immigration",q:"A move abroad raises earnings by $2,000 a year forever, the interest rate is 10 percent, moving costs $15,000, and she values living near family at $8,000. What should she do?",
+ c:"Stay, because the $20,000 gain is less than the $23,000 total cost",
+ w:["Move, because the $20,000 gain exceeds the $15,000 moving cost","Move, because a yearly gain of $2,000 outweighs any one-time cost"],p:0,
+ e:"PV of the gain = 2,000 ÷ 0.10 = $20,000, versus costs of $15,000 + $8,000 = $23,000. Do not forget non-monetary costs."},
+{t:"Inequality",q:"If every worker earned exactly the same amount, where would the Lorenz curve lie and what would the Gini be?",
+ c:"Right on the 45-degree line, giving a Gini coefficient of zero",
+ w:["Right on the 45-degree line, giving a Gini coefficient of one","Far below the 45-degree line, giving a Gini close to one"],p:2,
+ e:"Perfect equality puts the Lorenz curve on the 45-degree line, so the shaded area and the Gini are zero. A bigger Gini means more inequality."},
+{t:"Unemployment",q:"Out of 1,000 employed people, 30 become unemployed during a year. What is the incidence of unemployment for this group?",
+ c:null,w:["30 percent of the employed group","0.3 percent of the employed group","33 percent of the employed group"],p:0,
+ e:"Incidence = new unemployed ÷ group size = 30 ÷ 1,000 = 3 percent."},
+{t:"Data & methods",q:"Why do economists use natural experiments, such as compulsory schooling laws, to estimate the return to schooling?",
+ c:"They vary schooling for reasons unrelated to a person’s hidden ability",
+ w:["They guarantee the sample is representative of every worker in Canada","They remove any need to control for observable characteristics at all"],p:1,
+ e:"Natural experiments shift schooling for reasons unrelated to ability, helping isolate the causal effect. Twins studies, schooling laws, and distance to college are examples."},
+
+{t:"Intro & institutions",q:"Which concern do the lectures highlight about opening an economy to trade?",
+ c:"Some workers must adjust to new industries as old ones shrink",
+ w:["Labour supply curves become vertical in every affected industry","Wages across all industries equalize almost immediately afterward"],p:2,
+ e:"Trade shifts labour demand across industries, so some workers have to adjust to new industries."},
+{t:"Labour supply",q:"A benefit is clawed back dollar for dollar as earnings rise. What does this do to work incentives?",
+ c:"Working adds nothing to net income, which discourages work",
+ w:["Net income rises one-for-one with earnings, so work is encouraged","Nothing changes, since the budget constraint keeps its old slope"],p:0,
+ e:"With a 100 percent clawback, each extra dollar earned removes a dollar of benefit, so the incentive to work disappears."},
+{t:"Human capital",q:"Why might more progressive income taxes reduce the demand for education?",
+ c:"They shrink the after-tax gain from the earnings schooling brings",
+ w:["They raise the tuition price students pay for each year of study","They increase the earnings that students forgo while in school"],p:1,
+ e:"Progressive taxes cut the after-tax return to higher earnings, which lowers the net benefit of education."},
+{t:"Wage gaps",q:"What is the key design feature of a correspondence study of hiring?",
+ c:"Fictitious résumés with similar qualifications but different names are sent",
+ w:["Auditions are held behind a screen so identity is hidden from judges","Actors with matched qualifications apply in person for the same jobs"],p:0,
+ e:"Correspondence studies send matched fictitious résumés that differ in, for example, ethnic-sounding names. The screen is the blind-audition design; actors are used in audit studies."},
+{t:"Immigration",q:"Why does comparing high-immigration and low-immigration cities give a poor estimate of immigration’s effect?",
+ c:"Immigrants pick cities with strong job markets, confounding the test",
+ w:["High-immigration cities always have weaker labour markets overall","Wages cannot be measured separately for different cities in practice"],p:0,
+ e:"Immigrants settle in high-opportunity cities, so differences reflect location choice as well as immigration. This is why Card built a comparison group of similar cities."},
+{t:"Inequality",q:"Mean annual earnings are well above median earnings. What does this suggest?",
+ c:"A right-skewed distribution, with high earners pulling the mean up",
+ w:["A left-skewed distribution, where low earners pull the mean down","A perfectly equal distribution, since both measures are defined"],p:1,
+ e:"A few very high earners drag the mean above the median, a right-skewed distribution, as is typical of earnings."},
+{t:"Unemployment",q:"How do more generous unemployment benefits affect a searching worker’s reservation wage, all else equal?",
+ c:"They raise it, since waiting for a better offer becomes cheaper",
+ w:["They lower it, since benefits make every job look more appealing","They leave it unchanged, since it depends only on past wages"],p:2,
+ e:"Benefits reduce the cost of rejecting an offer, so the worker can hold out longer for a better one."},
+{t:"Data & methods",q:"Which person counts as unemployed in the Labour Force Survey?",
+ c:"A student without a job who actively searched for work last month",
+ w:["A person who wants a job but has given up searching for one","A parent doing full-time unpaid work caring for children at home"],p:0,
+ e:"Unemployed means no job and actively searching. Discouraged workers are outside the labour force, and unpaid home work is not employment."},
+
+{t:"Intro & institutions",q:"Which part of the Canada Labour Code covers workplace relations and collective bargaining for federal jurisdiction?",
+ c:"Part I, which covers industrial relations and bargaining",
+ w:["Part II, which covers occupational health and safety","Part III, which covers minimum employment standards"],p:1,
+ e:"Part I is industrial relations and collective bargaining, Part II is occupational health and safety, Part III is labour standards, and Part IV covers penalties."},
+{t:"Labour supply",q:"When the market wage rises, what happens to labour force participation?",
+ c:"Some non-participants may enter, and no current participant withdraws",
+ w:["Some participants withdraw because the income effect grows large","Participation stays the same, since reservation wages rise too"],p:2,
+ e:"The reservation wage depends on the MRS at zero hours and non-labour income, not on the market wage. A higher market wage can only pull people in; the income-versus-substitution tradeoff applies to hours among participants."},
+{t:"Human capital",q:"Who is likely to share the cost of firm-specific training?",
+ c:"Both firm and worker, since other firms will not bid for the skills",
+ w:["The worker alone, because the skills are fully portable to rivals","The firm alone, because it must pay a higher wage afterward"],p:0,
+ e:"Specific skills are valuable only to the current employer, so rivals do not compete for the trainee and the investment is typically shared."},
+{t:"Wage gaps",q:"Which worker gains least from equal employment opportunity legislation?",
+ c:"An incumbent worker paid less than peers in her existing job",
+ w:["An applicant rejected for a job because of her group identity","A worker who is dismissed because of his group identity"],p:1,
+ e:"Equal employment opportunity laws target recruiting, hiring, promotion, and dismissal. They do not help incumbents who are underpaid in their current jobs (equal pay laws do)."},
+{t:"Immigration",q:"Which class receives most of Canada’s planned permanent resident admissions?",
+ c:"Economic class, selected for ability to contribute to the economy",
+ w:["Family class, selected to reunite relatives with existing residents","Refugee class, selected to protect people fleeing persecution abroad"],p:2,
+ e:"Most of the target goes to the economic class. Family and refugee classes focus on the well-being of the immigrants themselves."},
+{t:"Inequality",q:"Transfers raise the incomes of the lowest earners while everything else stays the same. What happens to the Lorenz curve for disposable income?",
+ c:"It moves toward the 45-degree line, and the Gini coefficient falls",
+ w:["It moves further below the 45-degree line, so the Gini rises","It does not move, because transfers are not part of earnings"],p:0,
+ e:"Raising the bottom lifts the Lorenz curve toward equality and lowers the Gini. The question is about disposable income, which includes transfers."},
+{t:"Unemployment",q:"What is a main rationale for publicly provided unemployment insurance?",
+ c:"It gives workers time to search for a good match, not any job",
+ w:["It guarantees that no worker’s pay ever falls over a career","It eliminates frictional unemployment from the labour market"],p:1,
+ e:"Insurance lets workers search long enough to find a good match. It does not eliminate frictional unemployment or guarantee pay."},
+{t:"Data & methods",q:"Why is random assignment valuable in evaluating a training program?",
+ c:"It makes treated and control groups similar on average beforehand",
+ w:["It guarantees every participant’s outcome is identical afterward","It allows the evaluation to rely on aggregate time series alone"],p:2,
+ e:"Random assignment balances characteristics, observed and unobserved, between groups on average, so outcome differences can be credited to the program."},
+
+{t:"Labour supply",q:"A labour supply curve bends backward at high wages. What does this indicate?",
+ c:"The income effect outweighs the substitution effect at those wages",
+ w:["The substitution effect outweighs the income effect at those wages","Leisure has turned into an inferior good for all workers there"],p:0,
+ e:"Backward-bending supply means the income effect dominates. If the substitution effect dominated, supply would slope upward."},
+{t:"Human capital",q:"Trained workers’ earnings rise from 20 to 26, while untrained comparison workers’ earnings rise from 20 to 22. What does difference-in-differences estimate as the training effect?",
+ c:"4, the trained group’s gain minus the comparison group’s gain",
+ w:["6, the trained group’s raw before-and-after gain in earnings","2, the comparison group’s own gain over the same time span"],p:1,
+ e:"DiD = (26 − 20) − (22 − 20) = 4. A simple before-after estimate (6) wrongly credits all of the gain to training."},
+{t:"Wage gaps",q:"Which statement about wage gaps is correct?",
+ c:null,w:["Any average wage gap between two groups proves employers discriminate","The unexplained part of an Oaxaca decomposition is exactly discrimination","Competitive markets guarantee that no group ever faces a wage gap"],p:0,
+ e:"Gaps can reflect productivity-related differences, and the unexplained part also captures omitted factors, so it is not exactly discrimination. Competition does not guarantee equal outcomes. All three overclaim."},
+{t:"Unemployment",q:"The stock of unemployed people is the same at the start and end of a year. What does this imply about flows?",
+ c:"Large flows into and out of unemployment may still have occurred",
+ w:["No worker entered or left unemployment at any time that year","Inflows must have been zero, while outflows were positive"],p:2,
+ e:"A stable stock can hide large gross flows. Gross flows in the labour market are large relative to net changes."}
 ];
-// Fixed-seed shuffle: answer positions vary but stay the same on every visit
-let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
-Q.forEach(x=>{const right=x[2][x[3]];for(let k=3;k>0;k--){const j=Math.floor(rnd()*(k+1));[x[2][k],x[2][j]]=[x[2][j],x[2][k]];}x[3]=x[2].indexOf(right);});
-const el=id=>document.getElementById(id);
-let i=0;const ans={};
-function render(){
-const [t,q,o,c,e]=Q[i],a=ans[i];
-el('meta').textContent=`Question ${i+1} of ${Q.length} · ${t}`;
-el('q').textContent=q;
-el('opts').innerHTML='';
-o.forEach((txt,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=txt;
-if(a!==undefined){b.disabled=true;if(k===c)b.classList.add('right');else if(k===a)b.classList.add('wrong');}
-b.onclick=()=>{ans[i]=k;render();};el('opts').appendChild(b);});
-el('exp').innerHTML=a===undefined?'':`<div class="exp">${a===c?'Correct. ':'Not quite. '}${e}</div>`;
-const n=Object.keys(ans).length,r=Object.keys(ans).filter(k=>ans[k]===Q[k][3]).length;
-el('score').textContent=`${r}/${n} correct`;
-el('prev').disabled=i===0;el('next').disabled=i===Q.length-1;
-grid();
+
+/* build option lists */
+Q.forEach((q,i)=>{
+  const nota=NOTAS[i%NOTAS.length];
+  if(q.c===null){ q.opts=q.w.slice(); q.ans=3; }
+  else{
+    const o=[]; let wi=0;
+    for(let k=0;k<3;k++) o.push(k===q.p ? q.c : q.w[wi++]);
+    q.opts=o; q.ans=q.p;
+  }
+  q.opts.push(nota);
+});
+
+/* ---------- STATE ---------- */
+const N=Q.length, LS="econ3520-quiz-v1";
+let ans=new Array(N).fill(null), cur=0;
+try{ const s=JSON.parse(localStorage.getItem(LS)||"null"); if(s&&Array.isArray(s.a)&&s.a.length===N) ans=s.a; }catch(e){}
+function save(){ try{ localStorage.setItem(LS,JSON.stringify({a:ans})); }catch(e){} }
+
+const $=id=>document.getElementById(id);
+const L=["A","B","C","D"];
+
+function fromHash(){
+  const m=/^#q(\d+)$/.exec(location.hash);
+  if(m){ const n=parseInt(m[1],10); if(n>=1&&n<=N) return n-1; }
+  return null;
 }
-function grid(){const g=el('grid');g.innerHTML='';
-Q.forEach((_,k)=>{const b=document.createElement('button');b.textContent=k+1;
-if(k===i)b.classList.add('cur');
-if(ans[k]!==undefined)b.classList.add(ans[k]===Q[k][3]?'r':'w');
-b.onclick=()=>{i=k;toggle(false);render();window.scrollTo(0,0);};g.appendChild(b);});}
-function toggle(on){el('grid').classList.toggle('on',on);el('jump').classList.toggle('on',on);el('menu').setAttribute('aria-expanded',on);}
-el('menu').onclick=()=>toggle(!el('grid').classList.contains('on'));
-el('jgo').onclick=()=>{const v=parseInt(el('num').value,10);if(v>=1&&v<=Q.length){i=v-1;toggle(false);render();el('num').value='';}};
-el('prev').onclick=()=>{if(i>0){i--;render();window.scrollTo(0,0);}};
-el('next').onclick=()=>{if(i<Q.length-1){i++;render();window.scrollTo(0,0);}};
-render();
+
+/* ---------- RENDER ---------- */
+function render(){
+  const q=Q[cur], a=ans[cur];
+  $("count").innerHTML="<b>"+(cur+1)+"</b> / "+N;
+  const done=ans.filter(x=>x!==null).length;
+  $("prog").style.width=(done/N*100)+"%";
+  $("prev").disabled=cur===0;
+  $("next").disabled=cur===N-1;
+
+  let h='<span class="chip">'+q.t+'</span><p class="q">'+q.q+'</p><ul class="opts">';
+  q.opts.forEach((o,k)=>{
+    let cls="opt", mark="";
+    if(a!==null){
+      if(k===q.ans){cls+=" right"; mark="✓";}
+      else if(k===a){cls+=" wrong"; mark="✗";}
+      else cls+=" dim";
+    }
+    h+='<li><button class="'+cls+'" data-k="'+k+'"'+(a!==null?" disabled":"")+'><span class="l">'+L[k]+'</span><span class="t">'+o+'</span><span class="m" aria-hidden="true">'+mark+'</span></button></li>';
+  });
+  h+='</ul>';
+  if(a!==null){
+    const ok=a===q.ans;
+    h+='<div class="explain '+(ok?"ok":"no")+'"><strong>'+(ok?"Correct.":"Not quite. The answer is "+L[q.ans]+".")+'</strong>'+q.e+'</div>';
+    h+='<button class="retry" id="retry">Try this question again</button>';
+  }
+  $("main").innerHTML=h;
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  const r=$("retry"); if(r) r.addEventListener("click",()=>{ans[cur]=null;save();render();});
+  document.title="Q"+(cur+1)+" · ECON 3520 Quiz";
+}
+
+function pick(k){ if(ans[cur]!==null) return; ans[cur]=k; save(); render(); }
+
+function go(i,fromJump){
+  cur=Math.max(0,Math.min(N-1,i));
+  history.replaceState(null,"","#q"+(cur+1));
+  render(); window.scrollTo(0,0);
+  if(fromJump) closeSheet();
+}
+
+/* ---------- JUMP SHEET ---------- */
+function buildGrid(){
+  let c=0,w=0;
+  let h="";
+  Q.forEach((q,i)=>{
+    const a=ans[i]; let cls="tile", g="";
+    if(a!==null){ if(a===q.ans){cls+=" ok";g="✓";c++;} else {cls+=" no";g="✗";w++;} }
+    if(i===cur) cls+=" cur";
+    h+='<button class="'+cls+'" data-i="'+i+'" aria-label="Question '+(i+1)+(a===null?", not answered":(a===q.ans?", correct":", wrong"))+'">'+(i+1)+(g?'<small>'+g+'</small>':'')+'</button>';
+  });
+  $("grid").innerHTML=h;
+  $("sum").textContent=c+" correct, "+w+" wrong, "+(N-c-w)+" left";
+  document.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>go(+t.dataset.i,true)));
+}
+function openSheet(){ buildGrid(); $("sheetWrap").classList.add("open"); }
+function closeSheet(){ $("sheetWrap").classList.remove("open"); }
+
+$("openJump").addEventListener("click",openSheet);
+$("closeJump").addEventListener("click",closeSheet);
+$("scrim").addEventListener("click",closeSheet);
+$("nextUn").addEventListener("click",()=>{
+  for(let d=1;d<=N;d++){ const i=(cur+d)%N; if(ans[i]===null){ go(i,true); return; } }
+  $("sum").textContent="Every question has an answer. Nice work.";
+});
+$("clearAll").addEventListener("click",()=>{
+  if(confirm("Clear all your answers?")){ ans=new Array(N).fill(null); save(); buildGrid(); render(); }
+});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur+1));
+
+document.addEventListener("keydown",e=>{
+  if($("sheetWrap").classList.contains("open")){ if(e.key==="Escape") closeSheet(); return; }
+  if(e.key==="ArrowRight") go(cur+1);
+  else if(e.key==="ArrowLeft") go(cur-1);
+  else{
+    const k="abcd1234".indexOf(e.key.toLowerCase());
+    if(k>=0) pick(k%4);
+  }
+});
+window.addEventListener("hashchange",()=>{ const i=fromHash(); if(i!==null&&i!==cur){cur=i;render();window.scrollTo(0,0);} });
+
+/* start on hash question, else first unanswered, else first */
+(function init(){
+  const h=fromHash();
+  if(h!==null) cur=h;
+  else { const u=ans.findIndex(x=>x===null); cur=u<0?0:u; }
+  history.replaceState(null,"","#q"+(cur+1));
+  render();
+})();
 </script>
 </body>
 </html>
